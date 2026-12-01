@@ -16,7 +16,7 @@ concurrency:
 jobs:
   verify:
     name: Verify Janus and SDKs
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
 
     steps:
@@ -27,7 +27,6 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '1.25.x'
-          cache: true
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
